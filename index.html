@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portofolio Khusus Novita Pramudiawati - Kado Ulang Tahun</title>
+    <style>
+        /* Reset dan Font */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffb6c1, #ffe6f0); /* Pink sedang ke pink muda */
+            color: #333;
+            line-height: 1.6;
+        }
+        h1, h2 {
+            font-weight: 600;
+        }
+        p {
+            margin-bottom: 10px;
+        }
+
+        /* Header dan Navigasi */
+        header {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+        nav a {
+            text-decoration: none;
+            color: #ff69b4; /* Pink sedang */
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        nav a:hover {
+            color: #ffb6c1; /* Pink muda */
+        }
+
+        /* Section Umum */
+        section {
+            padding: 60px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.6s, transform 0.6s;
+            position: relative; /* Untuk posisi dekorasi */
+        }
+        section.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Dekorasi Hati Merah di Luar Tulisan */
+        section::before {
+            content: "❤️"; /* Emoji hati merah */
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            font-size: 2em;
+            opacity: 0.3; /* Transparan agar tidak menutupi tulisan */
+            z-index: 0; /* Di belakang konten */
+        }
+        section::after {
+            content: "❤️"; /* Hati lagi di kanan bawah */
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            font-size: 1.5em;
+            opacity: 0.3;
+            z-index: 0;
+        }
+
+        .container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+            position: relative; /* Agar konten di atas dekorasi */
+            z-index: 1;
+        }
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 300px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+        }
+        .card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+
+        /* Keluarga Section */
+        .family-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            justify-items: center;
+        }
+        .family-member {
+            position: relative;
+        }
+        .family-member .number {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: #ff69b4; /* Pink sedang */
+            color: white;
+            border-radius: 50%;
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Skill Section */
+        .skill-bar {
+            background: #eee;
+            border-radius: 5px;
+            height: 20px;
+            margin: 10px 0;
+            overflow: hidden;
+        }
+        .skill-fill {
+            height: 100%;
+            background: linear-gradient(90deg, #ff69b4, #ffb6c1); /* Pink sedang ke pink muda */
+            width: 0;
+            animation: fill 2s ease-in-out forwards;
+        }
+        @keyframes fill {
+            to { width: var(--skill-level); }
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            nav ul {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+            section::before, section::after {
+                display: none; /* Sembunyikan dekorasi di HP agar tidak mengganggu */
+            }
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.9);
+            margin-top: 40px;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <header>
+        <h1>🎉 Selamat Ulang Tahun, Novita Pramudiawati! 🎉</h1>
+        <p>Ini adalah website portofolio tentang kamu. Klik menu di bawah untuk melihat informasi lebih lanjut!</p>
+        <nav>
+            <ul>
+                <li><a href="#about">About You</a></li>
+                <li><a href="#family">Keluarga</a></li>
+                <li><a href="#education">Pendidikan</a></li>
+                <li><a href="#organization">Organisasi</a></li>
+                <li><a href="#committee">Kepanitiaan</a></li>
+                <li><a href="#skills">Skill</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="about" class="visible">
+        <h2>About You</h2>
+        <p><strong>Alamat:</strong> Treko 1, Treko, Mungkid, Magelang, Jawa Tengah</p>
+        <p><strong>Gmail:</strong> nopnopn18@gmail.com</p>
+        <p><strong>Nomor WhatsApp:</strong> 083857147699</p>
+        <p><strong>Instagram:</strong> @nvtaprmdia_</p>
+        <p><strong>Profil:</strong> Mahasiswa Program Studi D3 Farmasi di Poltekkes Kemenkes Surakarta dengan minat kuat dalam bidang kesehatan dan manajemen obat. Memiliki kemampuan dalam praktik kefarmasian, administrasi, serta pencatatan data, dengan kebiasaan bekerja secara teliti, terstruktur, dan rapi. Tertarik untuk mengembangkan diri tidak hanya melalui pembelajaran akademik, tetapi juga lewat pengalaman organisasi. Siap berkontribusi secara aktif dalam kegiatan organisasi dengan semangat kerja sama, aktif dan tanggung jawab.</p>
+        <div class="container">
+            <div class="card">
+                <img src="pprofil.JPG" alt="Foto Diri">
+                <p>Foto Profil</p>
+            </div>
+            <div class="card">
+                <h3>About You</h3>
+                <p>Kamu orangnya cantik, putih, mulus, lucu, imut, ndut, baik hati, perhatian, penyayang, pinter, penurut, dan dia sangat sempurna</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="family">
+        <h2>Keluarga</h2>
+        <p>Keluarga adalah fondasi hidupmu. Berikut adalah orang-orang tercinta yang selalu ada di sampingmu.</p>
+        <div class="family-grid">
+            <div class="family-member">
+                <div class="number">1</div>
+                <img src="ayah.png" alt="Orang Tua 1">
+                <h3>Ayah : Suprayitno</h3>
+                <p>Deskripsi : Ayah yang selalu mendukung dan penuh kasih sayang.</p>
+            </div>
+            <div class="family-member">
+                <div class="number">2</div>
+                <img src="ibu.png" alt="Adik">
+                <h3>Ibu : Murwati</h3>
+                <p>Deskripsi : Ibu yang kuat dan penuh perhatian.</p>
+            </div>
+            <div class="family-member">
+                <div class="number">3</div>
+                <img src="adik.png" alt="Orang Tua 2">
+                <h3>Adik : Della</h3>
+                <p>Deskripsi : Adik yang energik dan selalu bikin kamu kesel.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="education">
+        <h2>Pendidikan</h2>
+        <p>Perjalanan pendidikanmu yang membentuk siapa kamu hari ini.</p>
+        <div class="container">
+            <div class="card">
+                <h3>Poltekkes Kemenkes Surakarta</h3>
+                <p>D3 Farmasi<br>Mata kuliah: Farmasetika, Farmakognosi, Farmasi Fisika, Farmasi Kimia, Mikrobiologi, K3<br>2025 – Sekarang<br>Klaten, Jawa Tengah, Indonesia</p>
+            </div>
+            <div class="card">
+                <h3>SMA Negeri 1 Kota Mungkid</h3>
+                <p>Kurikulum Merdeka<br>Mata pelajaran pilihan: Biologi, Kimia, Fisika, Matematika Lanjut, dan PKWU<br>2022 – 2025<br>Magelang, Jawa Tengah, Indonesia</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="organization">
+        <h2>Organisasi</h2>
+        <p>Organisasi yang kamu ikuti, menunjukkan kepemimpinan dan semangatmu.</p>
+        <div class="container">
+            <div class="card">
+                <h3>Pemuda Pemudi Treko, Sekertaris</h3>
+                <p>Bentuk pengabdian kepada masyarakat melalui peran aktif. Terlibat dalam kegiatan rutin acara desa dan pengelolaan program remaja.<br>2021 – Sekarang<br>Lingkup Desa</p>
+            </div>
+            <div class="card">
+                <h3>OSIS, Pengurus Seksi Bidang 4: Bela Negara Dan Budi Pekerti Luhur</h3>
+                <p>Mengurus seksi bidang serta terlibat aktif dalam kegiatan rutin sekolah. Mengelola dan mengembangkan program kerja.<br>2022 – 2024<br>Lingkup Sekolah</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="committee">
+        <h2>Kepanitiaan</h2>
+        <p>Event-event yang kamu paniti, bukti dedikasimu.</p>
+        <div class="container">
+            <div class="card">
+                <h3>Pengurus OSIS periode 2022-2024 di SMA</h3>
+                <p>Peran aktif dalam pengelolaan OSIS.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia Mas Mbak Kokid 2023, 2024 di SMA</h3>
+                <p>Organisasi acara tahunan.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia Pitoelasan 2023, 2024 di SMA</h3>
+                <p>Panitia acara budaya.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia Classmeeting 2023, 2024 di SMA</h3>
+                <p>Panitia pertemuan kelas.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia HUT sekolah 2023 (Wisanggeni), 2024 (Bimasakti) di SMA</h3>
+                <p>Panitia ulang tahun sekolah.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia Hardiknas 2024 di SMA</h3>
+                <p>Panitia Hari Pendidikan Nasional.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia Graduation 2024 SMA</h3>
+                <p>Panitia wisuda.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia Open Recruitment OSIS MPK 39 tahun 2024</h3>
+                <p>Panitia rekrutmen OSIS.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia Jalan Santai Dirgahayu RI 79 di Desa</h3>
+                <p>Panitia acara kemerdekaan.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia Turnamen Voli 2024 di Desa</h3>
+                <p>Panitia turnamen olahraga.</p>
+            </div>
+            <div class="card">
+                <h3>Panitia Pitulasan Desa 2023, 2024, 2025</h3>
+                <p>Panitia acara desa.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="skills">
+        <h2>Skill</h2>
+        <p>Kemampuan-kemampuanmu yang membuat kamu luar biasa.</p>
+        <div class="container">
+            <div class="card">
+                <h3>Analytical Thinking</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="--skill-level: 99%;"></div>
+                </div>
+                <p>Level: 99%. Kemampuan berpikir kritis dan analitis.</p>
+            </div>
+            <div class="card">
+                <h3>Teamwork</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="--skill-level: 100%;"></div>
+                </div>
+                <p>Level: 100%. Kerja sama tim yang solid.</p>
+            </div>
+            <div class="card">
+                <h3>Leadership</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="--skill-level: 90%;"></div>
+                </div>
+                <p>Level: 90%. Kepemimpinan dalam organisasi.</p>
+            </div>
+            <div class="card">
+                <h3>Communication</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="--skill-level: 50%;"></div>
+                </div>
+                <p>Level: 50%. Komunikasi efektif.</p>
+            </div>
+            <div class="card">
+                <h3>Problem-Solving</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="--skill-level: 80%;"></div>
+                </div>
+                <p>Level: 80%. Pemecahan masalah kreatif.</p>
+            </div>
+            <div class="card">
+                <h3>Time Management</h3>
+                <div class="skill-bar">
+                    <div class="skill-fill" style="--skill-level: 70%;"></div>
+                </div>
+                <p>Level: 70%. Manajemen waktu yang baik.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Website ini masih belum sempurna dan masih banyak pembaharuan dikarenakan kekurangan informasi. Namun Website ini dibuat dengan penuh cinta oleh Ricky Yusuf Saputra. Semoga kamu suka kado ini yaa sayanggg 💖</p>
+    </footer>
+
+    <script>
+        // Smooth scroll untuk navigasi
+        document.querySelectorAll('nav a').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({ behavior: 'smooth' });
+            });
+        });
+
+        // Animasi muncul saat scroll
+        const sections = document.querySelectorAll('section');
+        const observer = new IntersectionObserver(entries => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, { threshold: 0.1 });
+
+        sections.forEach(section => observer.observe(section));
+    </script>
+</body>
+</html>
